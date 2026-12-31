@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.7";
+my $VERSION = "0.5.8";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -197,7 +197,7 @@ sub require_exe {
   for my $exe (@arg) {
     my $where = '';
     for my $dir ( File::Spec->path ) {
-      if (-x "$dir/$exe") {
+      if (-f "$dir/$exe" && -x _) {
         $where = "$dir/$exe";
         last;
       }
