@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.5";
+my $VERSION = "0.5.6";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -182,7 +182,7 @@ sub msg {
 #----------------------------------------------------------------------
 
 sub err {
-  msg("ERROR:", @_);
+  print STDERR "ERROR: @_\n";
   exit(1);
 }
         
