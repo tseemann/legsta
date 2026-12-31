@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.12";
+my $VERSION = "0.5.13";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -86,7 +86,7 @@ for my $fasta (@ARGV) {
   # Do in silico PCR against the primer set and collate results
   my $tmp = File::Temp->new(SUFFIX => '.fa');
   my $tmp_fn = $tmp->filename;
-  my $conv_cmd = "any2fasta -q -u \Q$fasta\E > \Q$tmp_fn\E";
+  my $conv_cmd = "any2fasta -q -u -- \Q$fasta\E > \Q$tmp_fn\E";
   msg("Running: $conv_cmd");
   system($conv_cmd) == 0 or err("any2fasta failed on file: $fasta");
 
