@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.4";
+my $VERSION = "0.5.5";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -100,7 +100,7 @@ for my $fasta (@ARGV) {
     if (my $hit = $amp->{$g}) {
       msg("Scanning $g database") if $debug;
       # Look for exact substring matches in linear search (db is small)
-      for my $n (keys %{$al{$g}}) {
+      for my $n (sort { $a <=> $b } keys %{$al{$g}}) {
         if ( index($hit, $al{$g}{$n}) >= 0 ) {  
           $num = $n;
           last;
@@ -117,7 +117,7 @@ for my $fasta (@ARGV) {
   
   # Look for matching profiles in db
   my $type = $UNK;
-  for my $t (keys %db) {
+  for my $t (sort { $a <=> $b } keys %db) {
     if ($p eq $db{$t}) {
       $type = $t;
       last;
@@ -143,9 +143,9 @@ sub load_fasta {
       my $header = $1;
       $header =~ m/$regexp/ or err("Unmatched sequence header for $regexp: $header");
       my $new_id = $1;
-      if ($id) {
-        $res{$id} .= $seq; # save last seq we saw
-      }      
+      if (defined $id) {
+        $res{$id} = defined($res{$id}) ? "$res{$id}\n$seq" : $seq; # save last seq we saw
+      }
       $id = $new_id;
       $seq = '';
     }
@@ -153,7 +153,9 @@ sub load_fasta {
       $seq .= uc($line);
     }
   }
-  $res{$id} .= $seq if $id && $seq;
+  if (defined $id && $seq) {
+    $res{$id} = defined($res{$id}) ? "$res{$id}\n$seq" : $seq;
+  }
   return \%res;
 }
 
