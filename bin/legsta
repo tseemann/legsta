@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.13";
+my $VERSION = "0.5.14";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -23,7 +23,7 @@ my $NOVEL = "?";
 # Command line options
 
 my(@Options, $debug, $csv, $datadir, $quiet, $noheader);
-$datadir = abs_path("$FindBin::RealBin/../db");
+$datadir = abs_path("$FindBin::RealBin/../db") // "$FindBin::RealBin/../db";
 setOptions();
 
 #..............................................................................
@@ -35,6 +35,7 @@ $ENV{PATH} = $ENV{PATH}.":$FindBin::RealBin";
 require_exe('any2fasta');
 require_exe($ISPCR);
 system("$ISPCR 2>&1 | grep -q minPerfect")==0 or err("Cannot run $ISPCR");
+defined $datadir && -d $datadir or err("SBT database folder not found: " . ($datadir // ''));
 my $primer_fn = "$datadir/ispcr.tab";
 -r $primer_fn or err("Could not read file: $primer_fn");
 
