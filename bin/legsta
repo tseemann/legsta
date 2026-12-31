@@ -9,7 +9,7 @@ use Cwd 'abs_path';
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.2";
+my $VERSION = "0.5.3";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -204,7 +204,7 @@ sub setOptions {
   use Getopt::Long;
 
   @Options = (
-    {OPT=>"help",     VAR=>\&usage, DESC=>"This help"},
+    {OPT=>"help",     VAR=>sub { usage(0) }, DESC=>"This help"},
     {OPT=>"version",  VAR=>\&show_version, DESC=>"Print version and exit"},
     {OPT=>"quiet",    VAR=>\$quiet, DESC=>"Don't print anything to stderr"},
     {OPT=>"debug+",   VAR=>\$debug, DEFAULT=>0, DESC=>"Verbose debug output to stderr"},
@@ -227,7 +227,7 @@ sub setOptions {
 sub usage {
   my($errcode) = @_;
   $errcode ||= 0;
-  my $fh = $errcode ? \*STDOUT : \*STDERR;
+  my $fh = $errcode ? \*STDERR : \*STDOUT;
   select $fh;
   my $exe = basename($0);
   print "NAME\n  $exe $VERSION\n";
