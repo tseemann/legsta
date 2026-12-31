@@ -52,12 +52,15 @@ FJBS01000000.fna.bz2   -       3       10      1       3       14      9       ?
 
 ## Options
 
-Option        | Description
---------------|-------------------------------------------------------------
-`--quiet`     | do not print any informational messages to stderr
-`--csv`       | comma-separated output instead of tab-separated
-`--noheader`  | don't print table header to output (i.e. `FILE SBT flaA ...`) 
-`--version`   | print `legsta X.Y.Z` version to stdout and exit
+Option          | Description
+----------------|-------------------------------------------------------------
+`--help`        | print help message and exit
+`--version`     | print `legsta X.Y.Z` version to stdout and exit
+`--quiet`       | do not print any informational messages to stderr
+`--debug`       | verbose debug output to stderr (repeatable for more detail)
+`--dbdir <dir>` | SBT database folder (default: bundled `db/` directory)
+`--csv`         | comma-separated output instead of tab-separated
+`--noheader`    | don't print table header to output (i.e. `FILE SBT flaA ...`)
 
 ## Issues
 
