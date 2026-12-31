@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.11";
+my $VERSION = "0.5.12";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -51,7 +51,7 @@ while (<$SBT>) {
   if ($type eq 'ST') {
     @gene = @profile;
   }
-  elsif (@profile == @gene) {
+  elsif (@gene && @profile == @gene) {
     $db{$type} = join($SEP, @profile);
   }
 }
