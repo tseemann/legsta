@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.14";
+my $VERSION = "0.5.15";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -240,7 +240,7 @@ sub setOptions {
   @Options = (
     {OPT=>"help",     VAR=>sub { usage(0) }, DESC=>"This help"},
     {OPT=>"version",  VAR=>\&show_version, DESC=>"Print version and exit"},
-    {OPT=>"quiet",    VAR=>\$quiet, DESC=>"Don't print anything to stderr"},
+    {OPT=>"quiet",    VAR=>\$quiet, DESC=>"Do not print informational messages to stderr"},
     {OPT=>"debug+",   VAR=>\$debug, DEFAULT=>0, DESC=>"Verbose debug output to stderr"},
     {OPT=>"dbdir=s",  VAR=>\$datadir, DEFAULT=>$datadir, DESC=>"SBT database folder"},
 #    {OPT=>"update",   VAR=>\&update_db, DESC=>"Update SBT database"},
