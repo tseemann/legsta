@@ -62,6 +62,12 @@ Option          | Description
 `--csv`         | comma-separated output instead of tab-separated
 `--noheader`    | don't print table header to output (i.e. `FILE SBT flaA ...`)
 
+## Dependencies
+
+* [Perl](https://github.com/Perl/perl5) >= 5.32
+* [any2fasta](https://github.com/tseemann/any2fasta)
+* [isPcr](https://github.com/ucscGenomeBrowser/kent/tree/master/src/isPcr)
+
 ## Issues
 
 Submit questions or issues to our [Issue Tracker](https://github.com/tseemann/legsta/issues)
