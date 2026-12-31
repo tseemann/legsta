@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.10";
+my $VERSION = "0.5.11";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -46,7 +46,7 @@ my @gene;
 my $sbt_fn = "$datadir/legionella.txt";
 open my $SBT, '<', $sbt_fn or err("Could not read file: $sbt_fn");
 while (<$SBT>) {
-  chomp;
+  s/\r?\n\z//;
   my($type, @profile) = split m/\t/;
   if ($type eq 'ST') {
     @gene = @profile;
@@ -160,7 +160,7 @@ sub load_fasta {
   my($id,$seq);
   while (my $line = <$fh>) {
     #print STDERR "DEBUG: $line" if $debug;
-    chomp $line;
+    $line =~ s/\r?\n\z//;
     if ($line =~ m/^>(.*)$/) {
       my $header = $1;
       $header =~ m/$regexp/ or err("Unmatched sequence header for $regexp: $header");
