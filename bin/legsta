@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.15";
+my $VERSION = "0.5.16";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -166,7 +166,7 @@ sub load_fasta {
       my $header = $1;
       $header =~ m/$regexp/ or err("Unmatched sequence header for $regexp: $header");
       my $new_id = $1;
-      if (defined $id) {
+      if (defined $id && length($seq)) {
         $res{$id} = defined($res{$id}) ? "$res{$id}\n$seq" : $seq; # save last seq we saw
       }
       $id = $new_id;
@@ -176,7 +176,7 @@ sub load_fasta {
       $seq .= uc($line);
     }
   }
-  if (defined $id && $seq) {
+  if (defined $id && length($seq)) {
     $res{$id} = defined($res{$id}) ? "$res{$id}\n$seq" : $seq;
   }
   return \%res;
