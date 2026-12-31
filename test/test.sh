@@ -57,11 +57,11 @@ setup () {
   run -0 $exe --quiet -noheader --csv missing_flaA.fna
   [[ "${lines[0]}" =~ "missing_flaA.fna,-,-,14,16,25,7,13,206" ]]
 }
-@test "Missing primers {
+@test "Missing primers" {
   run -0 $exe --csv FJBS01000000.fna.bz2
   [[ "$output" =~ ",?" ]]
 }
-@test "Compressed Genbank folder" {
+@test "Compressed GenBank file" {
   run -0 $exe --csv CR628336.1.gbk.gz
   [[ "$output" =~ ",4,3,1," ]]
 }

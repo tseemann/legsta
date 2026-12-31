@@ -33,7 +33,7 @@ $OUTSEP = ',' if $csv;  # default is tab
 $ENV{PATH} = $ENV{PATH}.":$FindBin::RealBin";
 require_exe('any2fasta');
 require_exe($ISPCR);
-system("$ISPCR 2>&1 | grep -q minPerfect")==0 or err("Can not run $ISPCR");
+system("$ISPCR 2>&1 | grep -q minPerfect")==0 or err("Cannot run $ISPCR");
 my $primer_fn = "$datadir/ispcr.tab";
 -r $primer_fn or err("Could not read file: $primer_fn");
 
@@ -216,7 +216,7 @@ sub setOptions {
 
   &GetOptions(map {$_->{OPT}, $_->{VAR}} @Options) || usage(1);
 
-  # Now setup default values.
+  # Now set up default values.
   foreach (@Options) {
     if (defined($_->{DEFAULT}) && !defined(${$_->{VAR}})) {
       ${$_->{VAR}} = $_->{DEFAULT};
@@ -231,7 +231,7 @@ sub usage {
   select $fh;
   my $exe = basename($0);
   print "NAME\n  $exe $VERSION\n";
-  print "SYNPOSIS\n  Legionella in silico SBT typing of contig sequences\n";
+  print "SYNOPSIS\n  Legionella in silico SBT typing of contig sequences\n";
   print "USAGE\n  $exe [options] <contigs.fa> ... \n";
   print "OPTIONS\n";
   foreach (@Options) {

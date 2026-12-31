@@ -24,7 +24,7 @@ conda install -c conda-forge -c bioconda -c defaults legsta
 ## Input
 
 The `any2fasta` tool is used to convert input files to FASTA for 
-feeding to `isPcr`. It can accept FASTA, Genbank, EMBL, GFF, and
+feeding to `isPcr`. It can accept FASTA, GenBank, EMBL, GFF, and
 [many other formats](https://github.com/tseemann/any2fasta#motivation).
 The files may also be compressed with gzip, bzip2 or zip.
 
@@ -32,7 +32,7 @@ The files may also be compressed with gzip, bzip2 or zip.
 
 Output is a TSV file (or CSV if `--csv` is used).
 Alleles with no _in silico_ product are denoted `-`
-and novel alleles listed using `?`.
+and novel alleles are listed using `?`.
 
 ```
 % cd legsta/test
@@ -54,7 +54,7 @@ Option        | Description
 --------------|-------------------------------------------------------------
 `--quiet`     | do not print any informational messages to stderr
 `--csv`       | comma-separated output instead of tab-separated
-`--noheader`  | don't print table header to output (ie. `FILE SBT flaA ...`) 
+`--noheader`  | don't print table header to output (i.e. `FILE SBT flaA ...`) 
 `--version`   | print `legsta X.Y.Z` version to stdout and exit
 
 ## Issues
@@ -74,10 +74,10 @@ Submit questions or issues to our [Issue Tracker](https://github.com/tseemann/le
 
 ## Acknowledgements
 
-[Natalie Groves](@grovesn) for providing the latest sequences and profiles from the PHE database
+[Natalie Groves](https://github.com/grovesn) for providing the latest sequences and profiles from the PHE database
 
 ## References
 
-* [Public Health England - *L.pneumophila* SBT Home Page](http://bioinformatics.phe.org.uk/legionella/legionella_sbt/php/sbt_homepage.php)
+* [Public Health England - *L. pneumophila* SBT Home Page](http://bioinformatics.phe.org.uk/legionella/legionella_sbt/php/sbt_homepage.php)
 * [Gaia *et al* (2005)](http://www.ncbi.nlm.nih.gov/pubmed/15872220)
 * [Ratzow *et al* (2007)](http://www.ncbi.nlm.nih.gov/pubmed/17409215)
