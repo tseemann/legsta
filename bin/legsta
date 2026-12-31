@@ -5,11 +5,12 @@ use File::Basename;
 use Data::Dumper;
 use FindBin;
 use Cwd 'abs_path';
+use File::Temp;
 
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.3";
+my $VERSION = "0.5.4";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -73,15 +74,23 @@ print STDERR Dumper(\%al) if $debug > 2;
 print join($OUTSEP, "FILE", "SBT", @gene), "\n" unless $noheader;
 
 for my $fasta (@ARGV) {
+  -d $fasta and err("Input is a directory: $fasta");
   -r $fasta or err("Could not read file: $fasta");
   -s $fasta or err("Empty input file? $fasta");
   msg("Genotyping $fasta") if $debug;
 
   # Do in silico PCR against the primer set and collate results
-  my $cmd = "any2fasta -q -u \Q$fasta\E | $ISPCR stdin \Q$primer_fn\E stdout -out=fa $ISPCR_OPT";
+  my $tmp = File::Temp->new(SUFFIX => '.fa');
+  my $tmp_fn = $tmp->filename;
+  my $conv_cmd = "any2fasta -q -u \Q$fasta\E > \Q$tmp_fn\E";
+  msg("Running: $conv_cmd");
+  system($conv_cmd) == 0 or err("any2fasta failed on file: $fasta");
+
+  my $cmd = "$ISPCR \Q$tmp_fn\E \Q$primer_fn\E stdout -out=fa $ISPCR_OPT";
   msg("Running: $cmd");
-  open my $ispcr, "-|", $cmd;
+  open my $ispcr, "-|", $cmd or err("Could not run: $cmd");
   my $amp = load_fasta( $ispcr, '^\S+\s+([A-Za-z]+)' );
+  close $ispcr or err("$ISPCR failed on file: $fasta");
   print STDERR Dumper($amp) if $debug > 1;
   
   # Determine the allele profile
