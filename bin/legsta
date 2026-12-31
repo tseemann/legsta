@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.6";
+my $VERSION = "0.5.7";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -70,13 +70,17 @@ print STDERR Dumper(\%al) if $debug > 2;
 #..............................................................................
 # Run in silico PCR
 
-# header
-print join($OUTSEP, "FILE", "SBT", @gene), "\n" unless $noheader;
-
+# validate input files before printing header
 for my $fasta (@ARGV) {
   -d $fasta and err("Input is a directory: $fasta");
   -r $fasta or err("Could not read file: $fasta");
   -s $fasta or err("Empty input file? $fasta");
+}
+
+# header
+print join($OUTSEP, "FILE", "SBT", @gene), "\n" unless $noheader;
+
+for my $fasta (@ARGV) {
   msg("Genotyping $fasta") if $debug;
 
   # Do in silico PCR against the primer set and collate results
