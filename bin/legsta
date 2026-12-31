@@ -10,7 +10,7 @@ use File::Temp;
 #..............................................................................
 # Globals
 
-my $VERSION = "0.5.9";
+my $VERSION = "0.5.10";
 my $URL = "https://github.com/tseemann/legsta";
 my $OUTSEP = "\t";
 my $ISPCR = "isPcr";
@@ -78,7 +78,7 @@ for my $fasta (@ARGV) {
 }
 
 # header
-print join($OUTSEP, "FILE", "SBT", @gene), "\n" unless $noheader;
+print format_row("FILE", "SBT", @gene), "\n" unless $noheader;
 
 for my $fasta (@ARGV) {
   msg("Genotyping $fasta") if $debug;
@@ -129,9 +129,27 @@ for my $fasta (@ARGV) {
   }
   
   # Print line result
-  print join($OUTSEP, $fasta, $type, @profile),"\n";
+  print format_row($fasta, $type, @profile), "\n";
 }
 
+
+#----------------------------------------------------------------------
+
+sub format_row {
+  my(@fields) = @_;
+  if ($csv) {
+    @fields = map {
+      if (m/[,"\r\n]/) {
+        (my $s = $_) =~ s/"/""/g;
+        qq("$s");
+      }
+      else {
+        $_;
+      }
+    } @fields;
+  }
+  return join($OUTSEP, @fields);
+}
 
 #----------------------------------------------------------------------
 
