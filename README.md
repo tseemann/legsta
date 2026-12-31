@@ -10,7 +10,7 @@ In silico *Legionella pneumophila* Sequence Based Typing (SBT)
 
 ## Background
 
-<img src="legsta-logo.jpg" align="right" width="256" alt="legsta logo">
+<img src="legsta-logo.jpg" align="right" width="128" alt="legsta logo">
 
 SBT stands for sequence-based typing.  The purpose of the 
 *Legionella pneumophila* SBT scheme is to provide a rapid and easily comparable method
